@@ -17,5 +17,6 @@ export const appIcons = {
     ISOLATE: "mingcute:circle-dash-line",
     SHOW: "material-symbols:visibility-rounded",
     TRANSPARENT: "fa6-solid:ghost",
+    REFRESH: "material-symbols:refresh-rounded" ,
 
 }

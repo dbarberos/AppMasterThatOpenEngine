@@ -8,6 +8,18 @@ export const setupFragmentManager = (components: OBC.Components, world: OBC.Simp
     fragment.init("/node_modules/@thatopen/fragments/dist/Worker/worker.mjs");
 
     fragment.list.onItemSet.add(async ({ value: model }) => {
+        // Clear the Items finder cache, so the next tiem a query
+        // is run, it does the search again to include the result from the
+        // new model
+        const finder = components.get(OBC.ItemsFinder);
+        for (const [, query] of finder.list) {
+        query.clearCache()
+        }
+
+
+
+
+
         // useCamera is used to tell the model loaded the camera it must use in order to
         // update its culling and LOD state.
         // Culling is the process of not rendering what the camera doesn't see.
